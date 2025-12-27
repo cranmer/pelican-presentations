@@ -14,7 +14,7 @@ Usage:
 """
 
 import logging
-from datetime import datetime
+from datetime import datetime, date
 from pathlib import Path
 
 import yaml
@@ -29,6 +29,9 @@ def parse_date(date_value):
     """Parse date from various formats."""
     if isinstance(date_value, datetime):
         return date_value
+    # Handle date objects (PyYAML parses YYYY-MM-DD as date, not datetime)
+    if isinstance(date_value, date):
+        return datetime.combine(date_value, datetime.min.time())
     if isinstance(date_value, str):
         # Try common formats
         for fmt in ['%Y-%m-%d', '%Y/%m/%d', '%d-%m-%Y', '%B %d, %Y']:
