@@ -95,6 +95,7 @@ def load_presentations(source_path):
             'meeting': item.get('meeting', ''),
             'meetingurl': item.get('meetingurl', ''),
             'location': item.get('location', ''),
+            'video': item.get('video', ''),
             'focus_area': item.get('focus-area', ''),
             'project': item.get('project', ''),
             # Additional fields for flexibility
